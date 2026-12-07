@@ -66,12 +66,17 @@ def search(query):
         datepast = datetime.datetime.fromisoformat(data[-1]['dateCreated'])
         datenow = datetime.datetime.now()
         hours_passed = datenow - datepast
-        store_price = check_prices_store(data)
         if (hours_passed.total_seconds() / 3600) > 1:
             helper.get_response(urlendpoint, filepath, parameters, query, config.headers)
+            data = helper.load_cache_data(filepath)
+            if data is None:
+                print(f"No results from {filepath.name} cached data")
+                return
+            store_price = check_prices_store(data)
             display_results(store_price)
             print("JSON updated")
         else:
+            store_price = check_prices_store(data)
             display_results(store_price)
         print("JSON exists")
 

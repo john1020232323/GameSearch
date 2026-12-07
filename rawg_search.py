@@ -63,6 +63,7 @@ def search(query):
         datenow = datetime.date.today()
         if (datenow - datepast).days > 7:
             helper.get_response(urlendpoint, cache_file, parameter, query)
+            data = helper.load_cache_data(cache_file)
             display_results(data)
             print("JSON updated")
         else:
@@ -73,22 +74,19 @@ def search(query):
 
 def display_results(data):
     for game_data in data['results']:
-        if not game_data['stores'] == None:
-            for store in game_data['stores']:
-                storeid = store['store']['id']
-                if storeid in storeids:
-                    if game_data['tba'] == False:
-                        release = game_data.get('released', 'TBA')
-                    else:
-                        release = "TBA"
-                    matching = available_stores(game_data['stores'])
-                    game = Game(game_data['name'], release, matching)
-                    game.display()
-                break
+        if game_data.get('stores'):
+            matching = available_stores(game_data['stores'])
+            if matching:
+                if game_data['tba'] == False:
+                    release = game_data.get('released', 'TBA')
+                else:
+                    release = "TBA"
+                
+                game = Game(game_data['name'], release, matching)
+                game.display()
 
 def available_stores(storeid):
     lst = []
-    global storeids
     for store in storeid:
         if store['store']['id'] in storeids:
             lst.append(store['store']['name'])
