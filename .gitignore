@@ -7,3 +7,4 @@ __pycache__/
 cheapshark_response.json
 test.py
 config.py
+.venv
