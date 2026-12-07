@@ -13,28 +13,33 @@ methods = {
 }
 
 def main():
-    while True:
-        clear()
-        menu()
-        try:
-            choice = int(input(f"What is your choice (1 - 3)? "))
-            if choice not in lst:
-                raise ValueError
-            if choice == 3:
-                print("Thank you!")
+    try: 
+        while True:
+            clear()
+            menu()
+            try:
+                choice = int(input(f"What is your choice (1 - 3)? "))
+                if choice not in lst:
+                    raise ValueError
+                if choice == 3:
+                    print("Thank you!")
+                    time.sleep(2)
+                    break
+                helper.handle_search(methods[choice])
+            except ValueError:
+                print("Invalid Value")
                 time.sleep(2)
-                break
-            helper.handle_search(methods[choice])
-        except ValueError:
-            print("Invalid Value")
-            time.sleep(2)
-            continue
+                continue
+    except KeyboardInterrupt:
+        print("\nInterrupted. Exiting...")
     clear()
 
 
 def clear():
     # 'nt' means Windows, 'posix' means Mac or Linux
-    os.system('cls' if os.name == 'nt' else 'clear')
+    code = os.system('cls' if os.name == 'nt' else 'clear')
+    if code != 0:
+        print("\n" * 5)
 
 def menu():
     print(f"""
